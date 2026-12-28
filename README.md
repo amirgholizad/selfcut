@@ -48,8 +48,9 @@ winget install OpenJS.NodeJS Gyan.FFmpeg
 
 | Platform | Status |
 | --- | --- |
-| Linux (x64) | **Tested.** |
-| macOS | Should work: Remotion supports it, on Apple Silicon and Intel. Reports welcome. |
+| macOS, Apple Silicon | **Tested.** |
+| macOS, Intel | Should work, but is untested. |
+| Linux (x64) | Should work. Developed on Linux, but not yet tested with a standard install. |
 | Windows | Should work, but is untested. |
 
 > **Remotion has its own licence.** It's free for individuals, non-profits and companies of up to 3 people,
@@ -229,7 +230,7 @@ session, remove the matching lines from `.gitignore` and commit them.
 
 ## Contributing
 
-Bug fixes, platform reports (especially macOS and Windows), and small, focused improvements are welcome.
+Bug fixes, platform reports (especially Windows, Linux and Intel Macs), and small, focused improvements are welcome.
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and open an issue first for
 larger changes.
 
