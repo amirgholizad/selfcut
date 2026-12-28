@@ -1,0 +1,51 @@
+name: Bug report
+description: Something crashed, looks wrong, or behaves unexpectedly
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Please don't attach unreleased videos or private brand files. A still from the example video, or a description, is enough.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran, or what you asked Claude
+      placeholder: npx selfcut render --video example
+      render: sh
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Output
+      description: The full terminal output, including the final `RESULT` line or the error.
+      render: text
+  - type: input
+    id: machine
+    attributes:
+      label: Machine
+      placeholder: e.g. MacBook Air M4, 16 GB, macOS 26
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node version
+      description: The output of `node --version`
+      placeholder: v24.1.0
+  - type: dropdown
+    id: format
+    attributes:
+      label: Format
+      options:
+        - "16:9"
+        - "9:16"
+        - "1:1"
+        - "4:5"
+        - Not about a render

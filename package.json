@@ -1,0 +1,40 @@
+{
+  "name": "selfcut",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Motion graphics videos made by Claude in your own design. Runs locally, built with Remotion.",
+  "license": "MIT",
+  "author": "Amir Gholizad",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amirgholizad/selfcut.git"
+  },
+  "bugs": "https://github.com/amirgholizad/selfcut/issues",
+  "homepage": "https://amirgholizad.github.io/selfcut/",
+  "keywords": ["motion-graphics", "video", "remotion", "claude-code", "react", "promo-video"],
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "selfcut": "cli/selfcut.mjs"
+  },
+  "scripts": {
+    "selfcut": "node cli/selfcut.mjs",
+    "studio": "node cli/selfcut.mjs studio",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.538",
+    "@remotion/cli": "4.0.538",
+    "@remotion/renderer": "4.0.538",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.538"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}

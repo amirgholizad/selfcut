@@ -1,0 +1,6 @@
+{
+  "title": "Selfcut example",
+  "design": "starter",
+  "formats": ["16:9", "9:16"],
+  "fps": 30
+}

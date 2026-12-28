@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an improvement to Selfcut
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it be useful?
+      description: What problem does it solve for people making videos with Selfcut?
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: This is motion graphics drawn in code, with no AI-generated images, video or audio
+        - label: This can run fully on the user's machine, with no cloud services or accounts

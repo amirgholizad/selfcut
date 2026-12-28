@@ -1,0 +1,30 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Node / tooling
+node_modules/
+.cache/
+.remotion/
+*.log
+.claude/settings.local.json
+
+# Your designs, videos and references: private, never commit to a public repo.
+# In a private copy, remove these lines to keep your work in git.
+designs/*
+!designs/README.md
+!designs/starter/
+videos/*
+!videos/README.md
+!videos/example/
+references/*
+!references/README.md
+
+# Rendered output and previews
+videos/*/out/
+designs/*/preview*.png
