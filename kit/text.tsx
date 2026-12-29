@@ -1,5 +1,6 @@
 import React, {createContext, useContext, useLayoutEffect, useRef} from 'react';
 import {IN, mix, mixColor, OUT, ramp, SMOOTH} from './anim';
+import {letterStarts} from './letters';
 import {useScene} from './scene';
 import {readingSeconds} from './schedule';
 import {FontSpec, RevealMode, stackOf} from './theme';
@@ -45,12 +46,7 @@ const layout = (text: string, font: string, size: number, spacing: number, maxWi
     let w = 0;
     for (const token of raw.split(/[ \t]+/).filter(Boolean)) {
       const parts = graphemes(token);
-      const adv: number[] = [];
-      let prefix = '';
-      parts.forEach((p, k) => {
-        adv.push(ctx.measureText(prefix).width + k * spacing);
-        prefix += p;
-      });
+      const adv = letterStarts(parts, (t) => ctx.measureText(t).width, spacing);
       const width = ctx.measureText(token).width + Math.max(0, parts.length - 1) * spacing;
       widest = Math.max(widest, width);
       const word: Word = {text: token, parts, adv, width, first: index};
@@ -383,12 +379,7 @@ export const Label: React.FC<{
   const spacing = (tracking ?? spec.tracking) * size;
   const ctx = measurer(css);
   const parts = graphemes(text);
-  let prefix = '';
-  const adv = parts.map((p, k) => {
-    const x = ctx.measureText(prefix).width + k * spacing;
-    prefix += p;
-    return x;
-  });
+  const adv = letterStarts(parts, (t) => ctx.measureText(t).width, spacing);
   const width = Math.ceil(ctx.measureText(text).width + Math.max(0, parts.length - 1) * spacing);
   const height = Math.ceil(size * 1.25);
   const pad = Math.ceil(size * 0.4);
